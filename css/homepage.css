@@ -21,16 +21,6 @@ body {
     font-family: 'Poppins', sans-serif;
 }  
 
-.hero-section {
-        background-image:
-      
-        url("../assets/images/cakeboom-hero-bg.png");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
 
 .header-wrapper {
     width: 100%;
@@ -2235,8 +2225,8 @@ button:focus-visible {
 
 .header-container .logo {
     display: block;
-    width: clamp(165px, 17vw, 220px);
-    max-height: 68px;
+    width: clamp(165px, 17vw, 200px);
+    max-height: 180px;
     object-fit: contain;
 }
 
@@ -2294,7 +2284,7 @@ button:focus-visible {
     background-image:
         linear-gradient(
             90deg,
-            rgba(255, 248, 249, 0.88) 0%,
+           rgba(255, 248, 249, 0.88) 0%,
             rgba(255, 248, 249, 0.78) 34%,
             rgba(255, 248, 249, 0.38) 51%,
             rgba(255, 248, 249, 0.04) 73%,
