@@ -2707,7 +2707,9 @@ button:focus-visible {
 }
 
 /* Category tiles enter one after another. */
-.category-card {
+.category-card,
+.about-value-card,
+.contact-quick-links a {
     animation: cakeboom-fade-up 650ms ease-out backwards;
 }
 
@@ -2715,6 +2717,15 @@ button:focus-visible {
 .category-card:nth-child(2) { animation-delay: 210ms; }
 .category-card:nth-child(3) { animation-delay: 300ms; }
 .category-card:nth-child(4) { animation-delay: 390ms; }
+
+.about-value-card:nth-child(1),
+.contact-quick-links a:nth-child(1) { animation-delay: 120ms; }
+.about-value-card:nth-child(2),
+.contact-quick-links a:nth-child(2) { animation-delay: 210ms; }
+.about-value-card:nth-child(3),
+.contact-quick-links a:nth-child(3) { animation-delay: 300ms; }
+.about-value-card:nth-child(4),
+.contact-quick-links a:nth-child(4) { animation-delay: 390ms; }
 
 /* Product cards use a repeating four-card stagger for each row. */
 .cake-card {
@@ -2739,6 +2750,8 @@ button:focus-visible {
     .footer-main,
     .footer-bottom,
     .category-card,
+    .about-value-card,
+    .contact-quick-links a,
     .cake-card,
     .hero-discription-container .para,
     .hero-main-text,
