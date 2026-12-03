@@ -2602,3 +2602,57 @@ button:focus-visible {
     }
 }
 
+
+
+/* =========================================================
+   CAKEBOOM HERO CONTENT ENTRANCE ANIMATIONS
+   Each hero element enters gently, one after another.
+   ========================================================= */
+
+.hero-discription-container {
+    animation: none;
+}
+
+.hero-discription-container .para {
+    animation: cakeboom-hero-rise 700ms ease both;
+}
+
+.hero-main-text {
+    animation: cakeboom-hero-rise 850ms 100ms ease both;
+}
+
+.hero-discription-container > p:not(.para) {
+    animation: cakeboom-hero-rise 850ms 200ms ease both;
+}
+
+.hero-buttons {
+    animation: none;
+}
+
+.hero-buttons a:first-child {
+    animation: cakeboom-hero-rise 850ms 300ms ease both;
+}
+
+.hero-buttons a:nth-child(2) {
+    animation: cakeboom-hero-rise 850ms 400ms ease both;
+}
+
+@keyframes cakeboom-hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-discription-container .para,
+    .hero-main-text,
+    .hero-discription-container > p:not(.para),
+    .hero-buttons a {
+        animation: none;
+    }
+}
