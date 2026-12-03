@@ -1641,7 +1641,7 @@ button:focus-visible {
     }
     .cake-info > p:not(.cake-price) {
         min-height: 4.8em;
-        font-size: 10px;
+        font-size: 11px;
         line-height: 1.5;
     }
     .cake-price {
