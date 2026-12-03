@@ -2204,29 +2204,39 @@ button:focus-visible {
 }
 
 /* =========================================================
-   CAKEBOOM PREMIUM HERO + HEADER REFRESH
-   Keeps the existing HTML, links, colors, and CSS-only menu.
+   CAKEBOOM PREMIUM HERO + HEADER
+   Full-bleed cake photography, floating navigation, and responsive copy.
    ========================================================= */
 
-/* Header: cleaner spacing and a more polished brand bar. */
 .site-header {
-    position: sticky;
+    position: absolute;
     top: 0;
+    left: 0;
     z-index: 950;
+    width: 100%;
 }
 
 .header-wrapper {
-    height: 86px;
-    background: var(--primary-color);
-    box-shadow: 0 8px 24px rgba(65, 20, 28, 0.14);
+    height: auto;
+    background: transparent;
+    box-shadow: none;
 }
 
 .header-container {
-    width: min(100%, 1560px);
-    height: 86px;
-    padding-inline: clamp(22px, 5vw, 76px);
-    gap: clamp(18px, 2.5vw, 38px);
-    background: var(--primary-color);
+    width: min(900px, calc(100% - 48px));
+    height: 68px;
+    margin: 18px auto 0;
+    padding: 0 clamp(18px, 2.6vw, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(14px, 2vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 34px rgba(35, 8, 18, 0.12);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
 }
 
 .header-brand {
@@ -2235,8 +2245,8 @@ button:focus-visible {
 
 .header-container .logo {
     display: block;
-    width: clamp(150px, 16vw, 205px);
-    max-height: 62px;
+    width: clamp(112px, 13vw, 150px);
+    max-height: 48px;
     object-fit: contain;
 }
 
@@ -2244,20 +2254,19 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(17px, 2.1vw, 32px);
+    gap: clamp(15px, 2.2vw, 30px);
     margin: 0 auto;
 }
 
 .header-container .desktop-nav a {
-    padding-block: 8px;
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 13px;
-    font-weight: 500;
-    transition: color 180ms ease;
-}
-
-.header-container .desktop-nav a:hover {
+    position: relative;
+    padding: 8px 0;
     color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    text-shadow: 0 1px 8px rgba(35, 8, 18, 0.16);
 }
 
 .header-container .desktop-nav a::after {
@@ -2269,52 +2278,56 @@ button:focus-visible {
 
 .header-container > .head-btn {
     flex: 0 0 auto;
-    padding: 12px 25px;
-    border: 1px solid rgba(255, 255, 255, 0.75);
+    padding: 10px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
     background: #fff;
-    color: var(--primary-color);
+    color: #38232a;
     font-size: 12px;
     font-weight: 700;
-    box-shadow: 0 5px 14px rgba(70, 10, 20, 0.12);
+    box-shadow: 0 5px 16px rgba(35, 8, 18, 0.12);
 }
 
 .header-container > .head-btn:hover {
-    background: #ffeef1;
-    color: #a91022;
     transform: translateY(-2px);
+    background: #fff1f3;
+    color: var(--primary-color);
 }
 
-/* Hero: the cake stays on the right while copy has clear space on the left. */
+/* Full-screen hero with the existing Cakeboom cake photograph. */
 .hero-section {
     position: relative;
     isolation: isolate;
+    display: flex;
+    min-height: max(720px, 100svh);
     overflow: hidden;
-    min-height: min(790px, calc(100svh - 86px));
-    background-color: #fce8ec;
+    background-color: #8f435b;
     background-image:
         linear-gradient(
             90deg,
-            rgba(255, 248, 249, 0.97) 0%,
-            rgba(255, 248, 249, 0.92) 34%,
-            rgba(255, 248, 249, 0.60) 51%,
-            rgba(255, 248, 249, 0.08) 73%,
-            rgba(255, 248, 249, 0) 100%
+            rgba(86, 23, 45, 0.76) 0%,
+            rgba(103, 35, 57, 0.62) 38%,
+            rgba(113, 44, 66, 0.28) 66%,
+            rgba(70, 24, 41, 0.12) 100%
         ),
+        linear-gradient(rgba(158, 75, 100, 0.18), rgba(93, 34, 54, 0.22)),
         url("../assets/images/cakeboom-hero-bg.png");
     background-size: cover;
-    background-position: center right;
+    background-position: center;
     background-repeat: no-repeat;
 }
 
 .hero-container {
+    position: relative;
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     width: min(100%, 1560px);
-    min-height: min(790px, calc(100svh - 86px));
+    min-height: max(720px, 100svh);
     margin-inline: auto;
-    padding: clamp(66px, 8vw, 116px) clamp(24px, 7.2vw, 112px);
+    padding: 132px clamp(28px, 7.2vw, 112px) 94px;
     gap: 0;
 }
 
@@ -2322,10 +2335,10 @@ button:focus-visible {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    width: min(100%, 610px);
-    max-width: 610px;
+    width: min(100%, 620px);
+    max-width: 620px;
     margin: 0;
-    animation: cakeboom-hero-rise 850ms ease both;
+    animation: cakeboom-hero-rise 800ms ease both;
 }
 
 .hero-discription-container .para {
@@ -2333,37 +2346,41 @@ button:focus-visible {
     align-items: center;
     gap: 9px;
     width: auto;
-    margin-bottom: 23px;
-    color: var(--primary-color);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
+    margin-bottom: 22px;
+    padding: 8px 13px;
+    border: 1px solid rgba(255, 255, 255, 0.17);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
 }
 
 .hero-discription-container .para span {
-    color: #d88b98;
-    font-size: 17px;
+    color: #ffdce3;
+    font-size: 15px;
 }
 
 .hero-main-text {
-    max-width: 620px;
+    max-width: 700px;
     margin: 0;
-    color: #202124;
-    font-size: clamp(54px, 6.2vw, 88px);
-    font-weight: 700;
-    line-height: 0.99;
-    letter-spacing: -0.065em;
+    color: #fff;
+    font-size: clamp(48px, 6.1vw, 82px);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.055em;
 }
 
 .hero-main-text span {
-    color: var(--primary-color);
+    color: #ffe0e6;
 }
 
 .hero-discription-container > p:not(.para) {
     max-width: 470px;
-    margin-top: 24px;
-    color: #535056;
-    font-size: clamp(14px, 1.15vw, 16px);
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(13px, 1.05vw, 15px);
     line-height: 1.85;
 }
 
@@ -2371,55 +2388,75 @@ button:focus-visible {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 13px;
-    margin-top: 32px;
-    animation: cakeboom-hero-rise 950ms 100ms ease both;
+    gap: 12px;
+    margin-top: 27px;
+    animation: cakeboom-hero-rise 900ms 100ms ease both;
 }
 
 .hero-buttons a {
     display: inline-flex;
-    min-height: 50px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
-    padding: 13px 27px;
+    padding: 12px 25px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     text-decoration: none;
     transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
 }
 
 .hero-buttons .explore-btn {
-    border: 1px solid var(--primary-color);
-    background: var(--primary-color);
-    color: #fff;
-    box-shadow: 0 9px 22px rgba(196, 22, 42, 0.20);
+    border: 1px solid #fff;
+    background: #fff;
+    color: #38232a;
+    box-shadow: 0 8px 22px rgba(35, 8, 18, 0.16);
 }
 
 .hero-buttons .explore-btn:hover {
     transform: translateY(-3px);
-    background: #a91022;
-    box-shadow: 0 13px 26px rgba(196, 22, 42, 0.25);
+    background: #fff0f3;
+    box-shadow: 0 12px 26px rgba(35, 8, 18, 0.2);
 }
 
 .hero-buttons .order-btn {
-    border: 1px solid rgba(196, 22, 42, 0.38);
-    background: rgba(255, 255, 255, 0.76);
-    color: var(--primary-color);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
 }
 
 .hero-buttons .order-btn:hover {
     transform: translateY(-3px);
-    border-color: var(--primary-color);
-    background: #fff;
-    box-shadow: 0 9px 22px rgba(32, 33, 36, 0.09);
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 8px 22px rgba(35, 8, 18, 0.12);
+}
+
+.hero-bottom-notes {
+    position: absolute;
+    right: clamp(28px, 7.2vw, 112px);
+    bottom: 30px;
+    left: clamp(28px, 7.2vw, 112px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 11px;
+    letter-spacing: 0.2px;
+}
+
+.hero-bottom-notes span {
+    white-space: nowrap;
 }
 
 @keyframes cakeboom-hero-rise {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;
@@ -2427,11 +2464,12 @@ button:focus-visible {
     }
 }
 
-/* Tablet: preserve the left copy/right cake composition without crowding. */
+/* Tablet: keep the headline clear and give the floating header room. */
 @media (max-width: 1000px) {
     .header-container {
-        padding-inline: 4%;
-        gap: 18px;
+        width: min(860px, calc(100% - 36px));
+        padding-inline: 20px;
+        gap: 15px;
     }
 
     .header-container .desktop-nav {
@@ -2442,89 +2480,157 @@ button:focus-visible {
         font-size: 11px;
     }
 
+    .hero-section,
+    .hero-container {
+        min-height: 760px;
+    }
+
     .hero-section {
-        min-height: 680px;
-        background-position: 61% center;
+        background-position: 58% center;
         background-image:
             linear-gradient(
                 90deg,
-                rgba(255, 248, 249, 0.98) 0%,
-                rgba(255, 248, 249, 0.91) 43%,
-                rgba(255, 248, 249, 0.48) 68%,
-                rgba(255, 248, 249, 0.12) 100%
+                rgba(86, 23, 45, 0.82) 0%,
+                rgba(103, 35, 57, 0.68) 45%,
+                rgba(113, 44, 66, 0.34) 75%,
+                rgba(70, 24, 41, 0.16) 100%
             ),
             url("../assets/images/cakeboom-hero-bg.png");
     }
 
     .hero-container {
-        min-height: 680px;
         padding-inline: 6%;
     }
 
     .hero-discription-container {
-        max-width: 540px;
+        max-width: 560px;
+    }
+
+    .hero-main-text {
+        font-size: clamp(48px, 6.5vw, 68px);
     }
 }
 
-/* Mobile: text remains readable, with the cake still visible behind it. */
+/* Mobile: compact pill header, stacked content, and readable bottom details. */
 @media (max-width: 760px) {
-    .header-wrapper,
-    .header-container {
-        height: 72px;
+    .header-wrapper {
+        height: 0;
     }
 
     .header-container {
-        gap: 8px;
-        padding-inline: 5%;
+        width: calc(100% - 28px);
+        height: 60px;
+        margin-top: 12px;
+        padding-inline: 14px;
+        gap: 7px;
+        border-radius: 999px;
     }
 
-    .header-container .logo {
-        width: clamp(118px, 32vw, 158px);
-        max-height: 54px;
+    .header-container > .desktop-nav {
+        display: none !important;
     }
 
-    .header-container > .head-btn {
-        padding: 9px 13px;
-        font-size: 10px;
-    }
-
-    .header-container .mobile-menu {
-        flex: 0 0 30px;
-        width: 30px;
-        margin: 0 !important;
+    .header-container > .mobile-menu {
+        order: 1;
+        display: block;
+        position: relative;
+        flex: 0 0 28px;
+        width: 28px;
+        margin: 0;
     }
 
     .header-container .mobile-menu summary {
-        width: 30px;
-        height: 40px;
+        display: flex;
+        width: 28px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        cursor: pointer;
+    }
+
+    .header-container .menu-lines {
+        display: grid;
+        gap: 4px;
+        width: 18px;
+    }
+
+    .header-container .menu-lines i {
+        display: block;
+        width: 18px;
+        height: 2px;
+        border-radius: 2px;
+        background: #fff;
+    }
+
+    .header-container > .header-brand {
+        order: 2;
+        flex: 0 1 auto;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .header-container .logo {
+        width: clamp(112px, 31vw, 145px);
+        max-height: 43px;
+    }
+
+    .header-container > .head-btn {
+        order: 3;
+        flex: 0 0 auto;
+        margin-left: auto;
+        padding: 8px 13px;
+        font-size: 10px;
     }
 
     .header-container .mobile-menu nav {
-        top: calc(100% + 10px);
-        left: 0;
+        display: grid;
+        position: absolute;
+        top: calc(100% + 12px);
         right: auto;
-        width: min(270px, 84vw);
-        background: #a91022;
+        left: 0;
+        z-index: 960;
+        width: min(260px, 82vw);
+        gap: 0;
+        margin: 0;
+        padding: 7px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        background: #7f233d;
+        box-shadow: 0 16px 35px rgba(32, 12, 20, 0.24);
+    }
+
+    .header-container .mobile-menu nav a {
+        display: block;
+        padding: 12px 14px;
+        color: #fff;
+        font-size: 12px;
+        text-decoration: none;
+    }
+
+    .hero-section,
+    .hero-container {
+        min-height: 760px;
     }
 
     .hero-section {
-        min-height: 700px;
-        background-position: 66% center;
+        background-position: 62% center;
         background-image:
             linear-gradient(
                 180deg,
-                rgba(255, 248, 249, 0.97) 0%,
-                rgba(255, 248, 249, 0.91) 40%,
-                rgba(255, 248, 249, 0.62) 65%,
-                rgba(255, 248, 249, 0.18) 100%
+                rgba(86, 23, 45, 0.64) 0%,
+                rgba(103, 35, 57, 0.72) 45%,
+                rgba(113, 44, 66, 0.48) 72%,
+                rgba(70, 24, 41, 0.3) 100%
             ),
             url("../assets/images/cakeboom-hero-bg.png");
     }
 
     .hero-container {
-        min-height: 700px;
         justify-content: flex-start;
-        padding: 72px 6% 54px;
+        padding: 145px 6% 104px;
     }
 
     .hero-discription-container {
@@ -2534,42 +2640,54 @@ button:focus-visible {
     .hero-discription-container .para {
         margin-bottom: 17px;
         font-size: 9px;
-        letter-spacing: 1.8px;
+        letter-spacing: 0.9px;
     }
 
     .hero-main-text {
         max-width: 520px;
-        font-size: clamp(48px, 10vw, 68px);
-        line-height: 1;
+        font-size: clamp(42px, 9.5vw, 62px);
+        line-height: 1.04;
     }
 
     .hero-discription-container > p:not(.para) {
         max-width: 390px;
-        margin-top: 17px;
-        font-size: 13px;
+        margin-top: 16px;
+        font-size: 12px;
         line-height: 1.75;
     }
 
     .hero-buttons {
-        margin-top: 25px;
-        gap: 10px;
+        margin-top: 23px;
+        gap: 9px;
     }
 
     .hero-buttons a {
-        min-height: 46px;
-        padding: 11px 21px;
-        font-size: 12px;
+        min-height: 44px;
+        padding: 10px 18px;
+        font-size: 11px;
+    }
+
+    .hero-bottom-notes {
+        right: 6%;
+        bottom: 22px;
+        left: 6%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 17px;
+        padding-top: 13px;
+        font-size: 9px;
     }
 }
 
 @media (max-width: 420px) {
     .header-container {
-        padding-inline: 4%;
+        width: calc(100% - 20px);
+        padding-inline: 10px;
         gap: 5px;
     }
 
     .header-container .logo {
-        width: clamp(108px, 29vw, 125px);
+        width: clamp(105px, 29vw, 122px);
     }
 
     .header-container > .head-btn {
@@ -2577,18 +2695,17 @@ button:focus-visible {
         font-size: 9px;
     }
 
-    .hero-section {
-        min-height: 660px;
-        background-position: 64% center;
+    .hero-section,
+    .hero-container {
+        min-height: 720px;
     }
 
     .hero-container {
-        min-height: 660px;
-        padding: 62px 5% 44px;
+        padding: 136px 5% 108px;
     }
 
     .hero-main-text {
-        font-size: clamp(43px, 11vw, 54px);
+        font-size: clamp(39px, 10.5vw, 50px);
     }
 
     .hero-buttons {
@@ -2596,7 +2713,14 @@ button:focus-visible {
     }
 
     .hero-buttons a {
-        padding-inline: 18px;
+        padding-inline: 15px;
+    }
+
+    .hero-bottom-notes {
+        right: 5%;
+        left: 5%;
+        gap: 7px 12px;
+        font-size: 8px;
     }
 }
 
@@ -2611,4 +2735,3 @@ button:focus-visible {
         transition: none;
     }
 }
-
