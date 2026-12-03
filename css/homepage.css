@@ -2605,10 +2605,12 @@ button:focus-visible {
 
 
 /* =========================================================
-   CAKEBOOM HERO CONTENT ENTRANCE ANIMATIONS
-   Each hero element enters gently, one after another.
+   CAKEBOOM SITEWIDE ENTRANCE ANIMATIONS
+   Shared by the homepage and the Cakes page.
+   These run on page load and do not require JavaScript.
    ========================================================= */
 
+/* The hero keeps its own more detailed staggered entrance above. */
 .hero-discription-container {
     animation: none;
 }
@@ -2637,10 +2639,11 @@ button:focus-visible {
     animation: cakeboom-hero-rise 850ms 400ms ease both;
 }
 
-@keyframes cakeboom-hero-rise {
+/* Shared motion: gentle fade with a small vertical movement. */
+@keyframes cakeboom-fade-up {
     from {
         opacity: 0;
-        transform: translateY(18px);
+        transform: translateY(16px);
     }
     to {
         opacity: 1;
@@ -2648,11 +2651,99 @@ button:focus-visible {
     }
 }
 
+@keyframes cakeboom-header-enter {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header and main section content. */
+.site-header {
+    animation: cakeboom-header-enter 650ms ease-out both;
+}
+
+.category-heading,
+.cakes-heading,
+.about-story-copy,
+.about-story-visual,
+.about-values-heading,
+.contact-redesign .contact-copy,
+.contact-panel,
+.footer-main,
+.footer-bottom {
+    animation: cakeboom-fade-up 700ms ease-out backwards;
+}
+
+.category-heading,
+.cakes-heading {
+    animation-delay: 100ms;
+}
+
+.about-story-copy,
+.contact-redesign .contact-copy {
+    animation-delay: 120ms;
+}
+
+.about-story-visual,
+.contact-panel {
+    animation-delay: 240ms;
+}
+
+.about-values-heading {
+    animation-delay: 120ms;
+}
+
+.footer-main {
+    animation-delay: 120ms;
+}
+
+.footer-bottom {
+    animation-delay: 220ms;
+}
+
+/* Category tiles enter one after another. */
+.category-card {
+    animation: cakeboom-fade-up 650ms ease-out backwards;
+}
+
+.category-card:nth-child(1) { animation-delay: 120ms; }
+.category-card:nth-child(2) { animation-delay: 210ms; }
+.category-card:nth-child(3) { animation-delay: 300ms; }
+.category-card:nth-child(4) { animation-delay: 390ms; }
+
+/* Product cards use a repeating four-card stagger for each row. */
+.cake-card {
+    animation: cakeboom-fade-up 650ms ease-out backwards;
+}
+
+.cake-card:nth-child(4n + 1) { animation-delay: 120ms; }
+.cake-card:nth-child(4n + 2) { animation-delay: 210ms; }
+.cake-card:nth-child(4n + 3) { animation-delay: 300ms; }
+.cake-card:nth-child(4n + 4) { animation-delay: 390ms; }
+
+/* Keep the experience comfortable for visitors who reduce motion. */
 @media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .category-heading,
+    .cakes-heading,
+    .about-story-copy,
+    .about-story-visual,
+    .about-values-heading,
+    .contact-redesign .contact-copy,
+    .contact-panel,
+    .footer-main,
+    .footer-bottom,
+    .category-card,
+    .cake-card,
     .hero-discription-container .para,
     .hero-main-text,
     .hero-discription-container > p:not(.para),
     .hero-buttons a {
-        animation: none;
+        animation: none !important;
     }
 }
