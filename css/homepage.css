@@ -2202,3 +2202,413 @@ button:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* =========================================================
+   CAKEBOOM PREMIUM HERO + HEADER REFRESH
+   Keeps the existing HTML, links, colors, and CSS-only menu.
+   ========================================================= */
+
+/* Header: cleaner spacing and a more polished brand bar. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+}
+
+.header-wrapper {
+    height: 86px;
+    background: var(--primary-color);
+    box-shadow: 0 8px 24px rgba(65, 20, 28, 0.14);
+}
+
+.header-container {
+    width: min(100%, 1560px);
+    height: 86px;
+    padding-inline: clamp(22px, 5vw, 76px);
+    gap: clamp(18px, 2.5vw, 38px);
+    background: var(--primary-color);
+}
+
+.header-brand {
+    flex: 0 0 auto;
+}
+
+.header-container .logo {
+    display: block;
+    width: clamp(150px, 16vw, 205px);
+    max-height: 62px;
+    object-fit: contain;
+}
+
+.header-container .desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(17px, 2.1vw, 32px);
+    margin: 0 auto;
+}
+
+.header-container .desktop-nav a {
+    padding-block: 8px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 180ms ease;
+}
+
+.header-container .desktop-nav a:hover {
+    color: #fff;
+}
+
+.header-container .desktop-nav a::after {
+    bottom: 1px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+}
+
+.header-container > .head-btn {
+    flex: 0 0 auto;
+    padding: 12px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    background: #fff;
+    color: var(--primary-color);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(70, 10, 20, 0.12);
+}
+
+.header-container > .head-btn:hover {
+    background: #ffeef1;
+    color: #a91022;
+    transform: translateY(-2px);
+}
+
+/* Hero: the cake stays on the right while copy has clear space on the left. */
+.hero-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: min(790px, calc(100svh - 86px));
+    background-color: #fce8ec;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(255, 248, 249, 0.97) 0%,
+            rgba(255, 248, 249, 0.92) 34%,
+            rgba(255, 248, 249, 0.60) 51%,
+            rgba(255, 248, 249, 0.08) 73%,
+            rgba(255, 248, 249, 0) 100%
+        ),
+        url("../assets/images/cakeboom-hero-bg.png");
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+}
+
+.hero-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    width: min(100%, 1560px);
+    min-height: min(790px, calc(100svh - 86px));
+    margin-inline: auto;
+    padding: clamp(66px, 8vw, 116px) clamp(24px, 7.2vw, 112px);
+    gap: 0;
+}
+
+.hero-discription-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(100%, 610px);
+    max-width: 610px;
+    margin: 0;
+    animation: cakeboom-hero-rise 850ms ease both;
+}
+
+.hero-discription-container .para {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: auto;
+    margin-bottom: 23px;
+    color: var(--primary-color);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+.hero-discription-container .para span {
+    color: #d88b98;
+    font-size: 17px;
+}
+
+.hero-main-text {
+    max-width: 620px;
+    margin: 0;
+    color: #202124;
+    font-size: clamp(54px, 6.2vw, 88px);
+    font-weight: 700;
+    line-height: 0.99;
+    letter-spacing: -0.065em;
+}
+
+.hero-main-text span {
+    color: var(--primary-color);
+}
+
+.hero-discription-container > p:not(.para) {
+    max-width: 470px;
+    margin-top: 24px;
+    color: #535056;
+    font-size: clamp(14px, 1.15vw, 16px);
+    line-height: 1.85;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+    margin-top: 32px;
+    animation: cakeboom-hero-rise 950ms 100ms ease both;
+}
+
+.hero-buttons a {
+    display: inline-flex;
+    min-height: 50px;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 27px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease;
+}
+
+.hero-buttons .explore-btn {
+    border: 1px solid var(--primary-color);
+    background: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 9px 22px rgba(196, 22, 42, 0.20);
+}
+
+.hero-buttons .explore-btn:hover {
+    transform: translateY(-3px);
+    background: #a91022;
+    box-shadow: 0 13px 26px rgba(196, 22, 42, 0.25);
+}
+
+.hero-buttons .order-btn {
+    border: 1px solid rgba(196, 22, 42, 0.38);
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--primary-color);
+    backdrop-filter: blur(8px);
+}
+
+.hero-buttons .order-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+    background: #fff;
+    box-shadow: 0 9px 22px rgba(32, 33, 36, 0.09);
+}
+
+@keyframes cakeboom-hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet: preserve the left copy/right cake composition without crowding. */
+@media (max-width: 1000px) {
+    .header-container {
+        padding-inline: 4%;
+        gap: 18px;
+    }
+
+    .header-container .desktop-nav {
+        gap: 14px;
+    }
+
+    .header-container .desktop-nav a {
+        font-size: 11px;
+    }
+
+    .hero-section {
+        min-height: 680px;
+        background-position: 61% center;
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(255, 248, 249, 0.98) 0%,
+                rgba(255, 248, 249, 0.91) 43%,
+                rgba(255, 248, 249, 0.48) 68%,
+                rgba(255, 248, 249, 0.12) 100%
+            ),
+            url("../assets/images/cakeboom-hero-bg.png");
+    }
+
+    .hero-container {
+        min-height: 680px;
+        padding-inline: 6%;
+    }
+
+    .hero-discription-container {
+        max-width: 540px;
+    }
+}
+
+/* Mobile: text remains readable, with the cake still visible behind it. */
+@media (max-width: 760px) {
+    .header-wrapper,
+    .header-container {
+        height: 72px;
+    }
+
+    .header-container {
+        gap: 8px;
+        padding-inline: 5%;
+    }
+
+    .header-container .logo {
+        width: clamp(118px, 32vw, 158px);
+        max-height: 54px;
+    }
+
+    .header-container > .head-btn {
+        padding: 9px 13px;
+        font-size: 10px;
+    }
+
+    .header-container .mobile-menu {
+        flex: 0 0 30px;
+        width: 30px;
+        margin: 0 !important;
+    }
+
+    .header-container .mobile-menu summary {
+        width: 30px;
+        height: 40px;
+    }
+
+    .header-container .mobile-menu nav {
+        top: calc(100% + 10px);
+        left: 0;
+        right: auto;
+        width: min(270px, 84vw);
+        background: #a91022;
+    }
+
+    .hero-section {
+        min-height: 700px;
+        background-position: 66% center;
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(255, 248, 249, 0.97) 0%,
+                rgba(255, 248, 249, 0.91) 40%,
+                rgba(255, 248, 249, 0.62) 65%,
+                rgba(255, 248, 249, 0.18) 100%
+            ),
+            url("../assets/images/cakeboom-hero-bg.png");
+    }
+
+    .hero-container {
+        min-height: 700px;
+        justify-content: flex-start;
+        padding: 72px 6% 54px;
+    }
+
+    .hero-discription-container {
+        max-width: 540px;
+    }
+
+    .hero-discription-container .para {
+        margin-bottom: 17px;
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .hero-main-text {
+        max-width: 520px;
+        font-size: clamp(48px, 10vw, 68px);
+        line-height: 1;
+    }
+
+    .hero-discription-container > p:not(.para) {
+        max-width: 390px;
+        margin-top: 17px;
+        font-size: 13px;
+        line-height: 1.75;
+    }
+
+    .hero-buttons {
+        margin-top: 25px;
+        gap: 10px;
+    }
+
+    .hero-buttons a {
+        min-height: 46px;
+        padding: 11px 21px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 420px) {
+    .header-container {
+        padding-inline: 4%;
+        gap: 5px;
+    }
+
+    .header-container .logo {
+        width: clamp(108px, 29vw, 125px);
+    }
+
+    .header-container > .head-btn {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .hero-section {
+        min-height: 660px;
+        background-position: 64% center;
+    }
+
+    .hero-container {
+        min-height: 660px;
+        padding: 62px 5% 44px;
+    }
+
+    .hero-main-text {
+        font-size: clamp(43px, 11vw, 54px);
+    }
+
+    .hero-buttons {
+        width: 100%;
+    }
+
+    .hero-buttons a {
+        padding-inline: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-discription-container,
+    .hero-buttons {
+        animation: none;
+    }
+
+    .hero-buttons a,
+    .header-container > .head-btn {
+        transition: none;
+    }
+}
+
