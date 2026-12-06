@@ -43,7 +43,6 @@ button:focus-visible {
     position: sticky;
     top: 0;
     z-index: 950;
-    animation: cakeboom-header-enter 650ms ease-out both;
 }
 
 .header-wrapper {
@@ -154,82 +153,6 @@ button:focus-visible {
    CAKEBOOM PREMIUM HERO + HEADER REFRESH
    Keeps the existing HTML, links, colors, and CSS-only menu.
    ========================================================= */
-
-/* Header: cleaner spacing and a more polished brand bar. */
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 950;
-}
-
-.header-wrapper {
-    height: 86px;
-    background: var(--primary-color);
-    box-shadow: 0 8px 24px rgba(65, 20, 28, 0.14);
-}
-
-.header-container {
-    width: min(100%, 1560px);
-    height: 86px;
-    padding-inline: clamp(22px, 5vw, 76px);
-    gap: clamp(18px, 2.5vw, 38px);
-    background: var(--primary-color);
-}
-
-.header-brand {
-    flex: 0 0 auto;
-}
-
-.header-container .logo {
-    display: block;
-    width: clamp(165px, 17vw, 200px);
-    max-height: 180px;
-    object-fit: contain;
-}
-
-.header-container .desktop-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: clamp(17px, 2.1vw, 32px);
-    margin: 0 auto;
-}
-
-.header-container .desktop-nav a {
-    padding-block: 8px;
-    color: rgba(255, 255, 255, 0.92);
-    font-size: 13px;
-    font-weight: 500;
-    transition: color 180ms ease;
-}
-
-.header-container .desktop-nav a:hover {
-    color: #fff;
-}
-
-.header-container .desktop-nav a::after {
-    bottom: 1px;
-    height: 2px;
-    border-radius: 2px;
-    background: #fff;
-}
-
-.header-container > .head-btn {
-    flex: 0 0 auto;
-    padding: 12px 25px;
-    border: 1px solid rgba(255, 255, 255, 0.75);
-    background: #fff;
-    color: var(--primary-color);
-    font-size: 12px;
-    font-weight: 700;
-    box-shadow: 0 5px 14px rgba(70, 10, 20, 0.12);
-}
-
-.header-container > .head-btn:hover {
-    background: #ffeef1;
-    color: #a91022;
-    transform: translateY(-2px);
-}
 
 /* Hero: the cake stays on the right while copy has clear space on the left. */
 .hero-section {
