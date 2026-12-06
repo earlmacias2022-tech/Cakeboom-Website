@@ -115,45 +115,8 @@ button:focus-visible {
     color: #202124;
 }
 
-.hero-container {
-    width: min(100%, 1800px);
-    min-height: min( calc(100svh - 80px), 850px);
-    margin: 0 auto;
-    padding: clamp(38px, 5vw, 76px) clamp(28px, 5vw, 82px);
-    display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    grid-template-areas:
-        "copy image"
-        "actions image";
-    grid-template-rows: auto auto;
-    align-items: center;
-    gap: clamp(28px, 4vw, 64px);
-}
 
-.hero-discription-container {
-    grid-area: copy;
-}
 
-.hero-image-container {
-    grid-area: image;
-    min-width: 0;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.hero-pic {
-    display: block;
-    width: 100%;
-    max-width: 900px;
-    height: clamp(460px, 66vh, 680px);
-    margin-left: auto;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 22px;
-    transform: translateX(16px);
-}
 
 .hero-discription-container {
     display: flex;
