@@ -564,27 +564,6 @@ button:focus-visible {
     font-weight: 700;
 }
 
-.category-heading-decoration {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 100px;
-    margin-top: 5px;
-    color: #c98594;
-    font-size: 20px;
-    line-height: 1;
-}
-
-.category-heading-decoration::before,
-.category-heading-decoration::after {
-    content: "";
-    width: 34px;
-    height: 1px;
-    margin: 0 5px;
-    background: #d9a1aa;
-}
-
 .category-carousel {
     display: flex;
     justify-content: center;
@@ -672,16 +651,6 @@ button:focus-visible {
         width: 112px;
         height: 112px;
     }
-}
-
-.cake-image-placeholder {
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #fce8ec, #fff7f8);
-  color: #c4162a;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
 }
 
 /* =========================================================
