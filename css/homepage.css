@@ -2625,14 +2625,6 @@ button:focus-visible {
 }
 
 
-
-/* =========================================================
-   CAKEBOOM SITEWIDE ENTRANCE ANIMATIONS
-   Shared by the homepage and the Cakes page.
-   These run on page load and do not require JavaScript.
-   ========================================================= */
-
-/* The hero keeps its own more detailed staggered entrance above. */
 .hero-discription-container {
     animation: none;
 }
